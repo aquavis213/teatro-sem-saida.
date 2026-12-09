@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ficha do Teatro Sem Saída</title>
+<meta name="claude:search" content="Ficha de personagem editável para um RPG de mesa de terror chamado Teatro Sem Saída (Sistema Cortina). Preencha nome, papel, atributos, trilhas de Vaias, Identidade e Aplausos, habilidades e adereços. Tem um rolador de 2d6 e salva no navegador. Parecida com uma ficha de RPG de mesa.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#ebe7ee;--card:#f8f5f9;--ink:#231525;--mut:#6d5a73;--acc:#7a1230;--gold:#9a7420;--line:#cfc4d4;--off:#ddd3e0;--glow:rgba(154,116,32,.35);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120a14;--card:#1d1120;--ink:#efe6ee;--mut:#ad98b3;--acc:#e0405e;--gold:#e2bc5c;--line:#3e2843;--off:#33213a;--glow:rgba(226,188,92,.55)}}
+:root[data-theme="dark"]{--bg:#120a14;--card:#1d1120;--ink:#efe6ee;--mut:#ad98b3;--acc:#e0405e;--gold:#e2bc5c;--line:#3e2843;--off:#33213a;--glow:rgba(226,188,92,.55)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sheet{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+h1{font:700 30px/1.1 Georgia,"Times New Roman",serif;margin:4px 0 2px;color:var(--acc);letter-spacing:.01em}
+.sub{margin:0 0 14px;color:var(--mut);font-size:13px}h2{font:italic 600 17px Georgia,serif;margin:0 0 8px;color:var(--gold)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.g{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut)}
+input,select,textarea{width:100%;margin-top:2px;padding:7px 8px;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;outline:0}
+select{background:var(--card)}textarea{resize:vertical;min-height:54px;border:1px solid var(--line);border-radius:6px}
+input:focus,select:focus,textarea:focus,button:focus-visible{border-color:var(--gold);box-shadow:0 0 0 2px var(--glow)}
+button{font:inherit;cursor:pointer;color:var(--ink);background:var(--off);border:1px solid var(--line);border-radius:6px;padding:6px 10px}button:hover{border-color:var(--gold)}
+.attrs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.attr{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}.attr b{display:block;font:600 14px Georgia,serif}
+.attr input{width:56px;text-align:center;font-size:22px;border:0;margin:2px auto}
+.mode{display:flex;gap:8px;align-items:center;margin:10px 0 6px;flex-wrap:wrap}
+.mode select{width:auto}#res{min-height:44px;padding:8px 10px;border-left:3px solid var(--gold);background:var(--off);border-radius:0 6px 6px 0;font-size:14px}
+#res .big{font:700 22px Georgia,serif;color:var(--acc)}
+.tr{display:grid;grid-template-columns:92px 1fr;gap:4px 10px;align-items:center;margin-bottom:6px}
+.tr .nm{font:600 14px Georgia,serif}.pips{display:flex;gap:7px;flex-wrap:wrap}
+.pip{width:22px;height:22px;padding:0;border-radius:50%;background:var(--off);border:1px solid var(--line)}
+.pip.on{background:var(--gold);border-color:var(--gold);box-shadow:0 0 9px 2px var(--glow)}
+.pips.bad .pip.on{background:var(--acc);border-color:var(--acc);box-shadow:0 0 9px 2px var(--acc)}
+.st{grid-column:2;font-size:12px;color:var(--mut);min-height:16px;margin-top:-2px}
+.step{display:flex;align-items:center;gap:8px;margin-top:4px}.step output{min-width:24px;text-align:center;font:700 18px Georgia,serif}
+.pos{color:var(--acc);font:italic 600 15px Georgia,serif}
+.ad{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-bottom:4px}
+.ad label.k{display:flex;gap:5px;align-items:center;white-space:nowrap;padding-bottom:6px}.ad label.k input{width:auto;margin:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+@media print{body{background:#fff;color:#000}.tools,.mode,#res{display:none}.box{break-inside:avoid}.pip.on{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><main class="sheet">
+<h1>Teatro Sem Saída</h1><p class="sub">Ficha de personagem do Sistema Cortina. Tudo é editável e fica salvo neste navegador.</p>
+<section class="box"><div class="g">
+<label>Nome verdadeiro<input data-k="nome"></label><label>Nome no cartaz<input data-k="cartaz"></label>
+<label>Papel<select data-k="papel"><option value="">Escolher</option><option>Protagonista</option><option>Vilão</option><option>Coadjuvante</option><option>Figurante</option><option>Ponto</option></select></label>
+<label>Camarote<select data-k="camarote"><option value="">Escolher</option><option>Tragédia</option><option>Comédia Macabra</option><option>Redenção</option><option>Sangue</option></select></label>
+<div><label>Marcas (3 Destaque, 6 Estrela, 10 Lenda)</label><div class="step"><button type="button" data-m="-1" aria-label="Menos uma Marca">−</button><output id="marcas">0</output><button type="button" data-m="1" aria-label="Mais uma Marca">+</button><span class="pos" id="pos">Elenco</span></div></div></div></section>
+<section class="box"><h2>Atributos</h2><div class="attrs">
+<div class="attr"><b>Presença</b><input type="number" min="-1" max="3" data-k="a_pre"><button type="button" data-roll="a_pre">Rolar 2d6</button></div>
+<div class="attr"><b>Corpo</b><input type="number" min="-1" max="3" data-k="a_cor"><button type="button" data-roll="a_cor">Rolar 2d6</button></div>
+<div class="attr"><b>Mente</b><input type="number" min="-1" max="3" data-k="a_men"><button type="button" data-roll="a_men">Rolar 2d6</button></div>
+<div class="attr"><b>Sombra</b><input type="number" min="-1" max="3" data-k="a_som"><button type="button" data-roll="a_som">Rolar 2d6</button></div></div>
+<div class="mode"><label style="display:flex;gap:6px;align-items:center">Como você atua?<select data-k="modo"><option value="roteiro">Seguir o roteiro (+1)</option><option value="improviso">Improvisar</option></select></label></div>
+<div id="res" aria-live="polite">Distribua +2, +1, +1 e 0 e role um atributo.</div></section>
+<section class="box"><h2>Trilhas</h2>
+<div class="tr"><span class="nm">Vaias</span><div class="pips bad" data-k="vaias" data-max="6"></div><div class="st" id="st-vaias"></div></div>
+<div class="tr"><span class="nm">Identidade</span><div class="pips" data-k="ident" data-max="6"></div><div class="st" id="st-ident"></div></div>
+<div class="tr"><span class="nm">Aplausos</span><div class="pips" data-k="aplausos" data-max="10"></div><div class="st">Guarde até 10.</div></div>
+<div class="tools"><button type="button" id="intervalo">Intervalo (−1 Vaia)</button></div></section>
+<section class="box"><h2>Habilidades de Papel</h2><label>Inicial<input data-k="h1"></label><label>Destaque<input data-k="h2"></label><label>Estrela<input data-k="h3"></label></section>
+<section class="box"><h2>Adereços</h2>
+<div class="ad"><label>Adereço<input data-k="ad1"></label><label class="k"><input type="checkbox" data-k="q1">Quebrado</label></div>
+<div class="ad"><label>Adereço<input data-k="ad2"></label><label class="k"><input type="checkbox" data-k="q2">Quebrado</label></div>
+<div class="ad"><label>Adereço<input data-k="ad3"></label><label class="k"><input type="checkbox" data-k="q3">Quebrado</label></div></section>
+<section class="box"><h2>Ato atual</h2><div class="g"><label>Meu papel na peça<input data-k="ato_papel"></label><label>O que o Camarote espera<input data-k="ato_cam"></label></div>
+<label style="margin-top:8px">Falas e marcações do roteiro<textarea data-k="roteiro"></textarea></label></section>
+<section class="box"><h2>Notas</h2><div class="g"><label>Aliados<input data-k="aliados"></label><label>Sósia visto? Onde?<input data-k="sosia"></label></div>
+<label style="margin-top:8px">Favores e dívidas com o Teatro<textarea data-k="dividas"></textarea></label>
+<label style="margin-top:8px">Ecos e lembranças<textarea data-k="ecos"></textarea></label><div class="tools"><button type="button" id="reset">Limpar ficha</button></div></section>
+</main><script>
+(function(){var KEY="cortina-ficha-v1",S={ident:6,vaias:0,aplausos:0,marcas:0,modo:"roteiro"},last=null;
+try{var raw=localStorage.getItem(KEY);if(raw){S=Object.assign(S,JSON.parse(raw))}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(s,r){return (r||document).querySelector(s)}function all(s){return [].slice.call(document.querySelectorAll(s))}function num(k){return parseInt(S[k],10)||0}
+all("input[data-k],select[data-k],textarea[data-k]").forEach(function(el){var k=el.dataset.k;
+if(el.type==="checkbox"){el.checked=!!S[k];el.addEventListener("change",function(){S[k]=el.checked;save()})}
+else{if(S[k]!==undefined)el.value=S[k];el.addEventListener("input",function(){S[k]=el.value;save()})}});
+function pips(){all(".pips").forEach(function(box){var k=box.dataset.k,max=+box.dataset.max,v=num(k);
+if(!box.children.length){for(var i=1;i<=max;i++){(function(n){var b=document.createElement("button");b.type="button";b.className="pip";b.setAttribute("aria-label",k+" "+n);b.addEventListener("click",function(){S[k]=(num(k)===n)?n-1:n;save();render()});box.appendChild(b)})(i)}}
+[].forEach.call(box.children,function(b,i){b.classList.toggle("on",i<v)})})}
+function render(){pips();var v=num("vaias"),id=num("ident"),m=num("marcas");
+$("#st-vaias").textContent=v>=6?"Corte: você vira cenário no fim da cena.":v>=4?"Ruído: −1 nos testes.":v>=2?"Holofote: o Teatro sabe onde você está.":"Nas sombras.";
+$("#st-ident").textContent=id<=0?"Você virou parte do elenco do Teatro.":id<=3?"+1 no que o seu Papel faz bem.":"Você ainda se lembra de quem é.";
+$("#marcas").textContent=m;$("#pos").textContent=m>=10?"Lenda":m>=6?"Estrela":m>=3?"Destaque":"Elenco"}
+all("[data-m]").forEach(function(b){b.addEventListener("click",function(){S.marcas=Math.max(0,Math.min(10,num("marcas")+(+b.dataset.m)));save();render()})});
+$("#intervalo").addEventListener("click",function(){S.vaias=Math.max(0,num("vaias")-1);save();render()});
+var rt;$("#reset").addEventListener("click",function(){var b=this;if(b.dataset.ask){S={ident:6,vaias:0,aplausos:0,marcas:0,modo:"roteiro"};save();location.reload();return}
+b.dataset.ask="1";b.textContent="Toque de novo para apagar tudo";clearTimeout(rt);rt=setTimeout(function(){delete b.dataset.ask;b.textContent="Limpar ficha"},3500)});
+function d6(){return 1+Math.floor(Math.random()*6)}
+all("[data-roll]").forEach(function(b){b.addEventListener("click",function(){var a=d6(),c=d6(),at=num(b.dataset.roll),imp=S.modo==="improviso",bonus=imp?0:1,pen=num("vaias")>=4?-1:0;
+var t=a+c+at+bonus+pen,txt,ap=0,va=0;
+if(t>=10){ap=imp?2:1;txt=imp?"Ovação. Ganhe 2 Aplausos.":"Aplauso. Ganhe 1 Aplauso."}
+else if(t>=7){va=1;txt="Sucesso com custo. Leve 1 Vaia ou uma complicação."}
+else{va=imp?2:1;txt="Falha. Leve "+va+(va>1?" Vaias":" Vaia")+" e o Teatro age."}
+last={ap:ap,va:va};var res=$("#res");
+res.innerHTML='<span class="big">'+t+'</span> ('+a+' + '+c+(at?' '+(at>0?'+':'−')+' '+Math.abs(at):'')+(bonus?' + 1 roteiro':'')+(pen?' − 1 ruído':'')+') '+txt+' ';
+var ok=document.createElement("button");ok.type="button";ok.textContent="Aplicar nas trilhas";
+ok.addEventListener("click",function(){S.aplausos=Math.min(10,num("aplausos")+last.ap);S.vaias=Math.min(6,num("vaias")+last.va);save();render();ok.remove()});res.appendChild(ok)})});render()})();
+</script></body></html>
